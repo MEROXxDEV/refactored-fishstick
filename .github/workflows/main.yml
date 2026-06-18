@@ -15,7 +15,7 @@ jobs:
           Invoke-WebRequest -Uri $tsUrl -OutFile $installerPath
           Start-Process msiexec.exe -ArgumentList "/i", "`"$installerPath`"", "/quiet", "/norestart" -Wait
          
-          $authKey = "tskey-auth-khF7yEZkgk11CNTRL-r9osP12cPrBDtK5EaRMZsBckNv3dFoJk"
+          $authKey = "tskey-auth-k9UJoWykSC11CNTRL-eJkc2YiGr3KBxHAm7vXQ4KRMNQgRPHno9"
           & "$env:ProgramFiles\Tailscale\tailscale.exe" up --authkey=$authKey --hostname=gh-runner-${{ github.run_id }} --accept-dns=false --unattended
           
           $tsIP = & "$env:ProgramFiles\Tailscale\tailscale.exe" ip -4
